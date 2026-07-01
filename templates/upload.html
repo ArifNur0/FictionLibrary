@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Upload Novel - Perpustakaan Digital{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Upload Novel Baru</h1>
+</div>
+
+{% if error %}
+<div class="alert alert-danger alert-lib" role="alert">
+    &#9888; {{ error }}
+</div>
+{% endif %}
+
+<div class="form-card">
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="judul" class="form-label">Judul Novel</label>
+            <input type="text" class="form-control" id="judul" name="judul" required placeholder="Masukkan judul novel">
+        </div>
+        <div class="mb-3">
+            <label for="penulis" class="form-label">Penulis</label>
+            <input type="text" class="form-control" id="penulis" name="penulis" required placeholder="Nama penulis">
+        </div>
+        <div class="mb-3">
+            <label for="genre" class="form-label">Genre</label>
+            <select class="form-select" id="genre" name="genre" required>
+                <option value="">-- Pilih Genre --</option>
+                {% for g in genres %}
+                <option value="{{ g }}">{{ g }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="deskripsi" class="form-label">Deskripsi</label>
+            <textarea class="form-control" id="deskripsi" name="deskripsi" rows="4" required placeholder="Ceritakan sedikit tentang novel ini..."></textarea>
+        </div>
+        <div class="mb-4">
+            <label for="file" class="form-label">File PDF</label>
+            <input type="file" class="form-control" id="file" name="file" accept=".pdf" required>
+        </div>
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-submit">&#128190; Simpan ke Perpustakaan</button>
+            <a href="{{ url_for('index') }}" class="btn btn-batal">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

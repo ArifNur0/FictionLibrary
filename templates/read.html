@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ novel.judul }} - Perpustakaan Digital{% endblock %}
+{% block content %}
+<div class="read-header">
+    <div class="row align-items-start">
+        <div class="col">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="genre-badge" style="background: #f0e5d5; color: #5c4033; border-color: #d4c5b0;">{{ novel.genre }}</span>
+                <small class="text-muted">diunggah {{ novel.upload_date }}</small>
+            </div>
+            <h1>{{ novel.judul }}</h1>
+            <p class="penulis mb-2">— {{ novel.penulis }}</p>
+            <p class="text-muted mt-2" style="font-size: 0.9rem;">{{ novel.deskripsi }}</p>
+        </div>
+        <div class="col-auto d-flex gap-2 flex-wrap">
+            <a href="{{ url_for('index') }}" class="btn btn-baca">&#8592; Kembali</a>
+            <form method="POST" action="{{ url_for('delete', novel_id=novel.id) }}" onsubmit="return confirm('Hapus novel &quot;{{ novel.judul }}&quot; dari perpustakaan? Tindakan ini tidak bisa dibatalkan.')">
+                <button type="submit" class="btn btn-hapus">&#128465; Hapus</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="pdf-viewer">
+    <iframe src="{{ url_for('serve_pdf', filename=novel.filename) }}" title="{{ novel.judul }}"></iframe>
+</div>
+{% endblock %}

@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5e6d3 url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5b0' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    color: #3c2415;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #2c1810, #8b4513, #d4a574, #8b4513, #2c1810);
+    z-index: 9999;
+}
+
+.navbar {
+    background: linear-gradient(180deg, #2c1810 0%, #3e2215 50%, #2c1810 100%) !important;
+    border-bottom: 3px solid #d4a574;
+    box-shadow: 0 4px 15px rgba(44, 24, 16, 0.4);
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #d4a574 !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+.navbar-brand .brand-icon {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 1.5rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #e8d5b7 !important;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    padding: 8px 18px;
+    border-radius: 4px;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #d4a574 !important;
+    background: rgba(212, 165, 116, 0.1);
+}
+
+.navbar-dark .navbar-nav .nav-item .nav-link.active {
+    color: #d4a574 !important;
+}
+
+/* Page header */
+.page-header {
+    position: relative;
+    padding: 20px 0 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d4c5b0;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: #2c1810;
+    font-size: 2.2rem;
+    margin: 0;
+}
+
+.page-header h1::before {
+    content: '\1F4DA';
+    margin-right: 12px;
+}
+
+/* Search & filter bar */
+.search-bar {
+    background: linear-gradient(135deg, #fff8f0, #f0e5d5);
+    border: 1px solid #d4c5b0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(44, 24, 16, 0.1);
+}
+
+.search-bar input,
+.search-bar select {
+    border: 1px solid #d4c5b0;
+    border-radius: 8px;
+    background: #fffdf9;
+    font-family: 'Lora', Georgia, serif;
+    padding: 10px 16px;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+    border-color: #8b4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.15);
+}
+
+.search-bar .btn-primary {
+    background: linear-gradient(135deg, #8b4513, #6b3410);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+}
+
+.search-bar .btn-primary:hover {
+    background: linear-gradient(135deg, #a0522d, #8b4513);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+/* Book card */
+.book-card {
+    background: #fffdf9;
+    border: none;
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: 2px 3px 12px rgba(44, 24, 16, 0.12);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    border-radius: 6px 0 0 6px;
+}
+
+.book-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d4c5b0, #f0e5d5);
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 4px 8px 25px rgba(44, 24, 16, 0.2);
+}
+
+.book-card .card-body {
+    padding: 20px 20px 16px 24px;
+}
+
+.book-card .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: #2c1810;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.book-card .card-subtitle {
+    font-family: 'Lora', Georgia, serif;
+    color: #8b7355 !important;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.book-card .card-text {
+    color: #5c4033;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.book-card .card-footer {
+    background: linear-gradient(180deg, #fffdf9, #f8f0e6);
+    border-top: 1px solid #e8ddd0;
+    padding: 12px 20px 12px 24px;
+    border-radius: 0 0 12px 0;
+}
+
+/* Genre badge */
+.genre-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    background: #f0e5d5;
+    color: #5c4033;
+    border: 1px solid #d4c5b0;
+    margin-bottom: 8px;
+}
+
+/* Genre spine colors */
+.book-card[data-genre="Fantasi"]::before { background: linear-gradient(180deg, #6b3fa0, #8e6cc0); }
+.book-card[data-genre="Romance"]::before { background: linear-gradient(180deg, #c0392b, #e74c3c); }
+.book-card[data-genre="Horor"]::before { background: linear-gradient(180deg, #1a1a2e, #2d2d44); }
+.book-card[data-genre="Thriller"]::before { background: linear-gradient(180deg, #e67e22, #f39c12); }
+.book-card[data-genre="Komedi"]::before { background: linear-gradient(180deg, #f1c40f, #f7dc6f); }
+.book-card[data-genre="Drama"]::before { background: linear-gradient(180deg, #8e44ad, #a569bd); }
+.book-card[data-genre="Sci-Fi"]::before { background: linear-gradient(180deg, #2980b9, #3498db); }
+.book-card[data-genre="Sejarah"]::before { background: linear-gradient(180deg, #795548, #8d6e63); }
+.book-card[data-genre="Biografi"]::before { background: linear-gradient(180deg, #2e7d32, #43a047); }
+.book-card[data-genre="Lainnya"]::before { background: linear-gradient(180deg, #607d8b, #78909c); }
+
+/* Genre badge colors */
+.book-card[data-genre="Fantasi"] .genre-badge { background: #f0e6ff; color: #6b3fa0; border-color: #6b3fa0; }
+.book-card[data-genre="Romance"] .genre-badge { background: #ffe6e6; color: #c0392b; border-color: #c0392b; }
+.book-card[data-genre="Horor"] .genre-badge { background: #e6e6f0; color: #1a1a2e; border-color: #1a1a2e; }
+.book-card[data-genre="Thriller"] .genre-badge { background: #fff0e6; color: #e67e22; border-color: #e67e22; }
+.book-card[data-genre="Komedi"] .genre-badge { background: #fffde6; color: #b7950b; border-color: #f1c40f; }
+.book-card[data-genre="Drama"] .genre-badge { background: #f3e6f7; color: #8e44ad; border-color: #8e44ad; }
+.book-card[data-genre="Sci-Fi"] .genre-badge { background: #e6f0ff; color: #2980b9; border-color: #2980b9; }
+.book-card[data-genre="Sejarah"] .genre-badge { background: #f0ebe8; color: #795548; border-color: #795548; }
+.book-card[data-genre="Biografi"] .genre-badge { background: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
+.book-card[data-genre="Lainnya"] .genre-badge { background: #eceff1; color: #607d8b; border-color: #607d8b; }
+
+/* Buttons */
+.btn-baca {
+    background: transparent;
+    border: 2px solid #8b4513;
+    color: #8b4513;
+    border-radius: 25px;
+    padding: 6px 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.btn-baca:hover {
+    background: #8b4513;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(139, 69, 19, 0.3);
+}
+
+.btn-hapus {
+    background: transparent;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    border-radius: 25px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-family: 'Lora', Georgia, serif;
+    transition: all 0.3s;
+}
+
+.btn-hapus:hover {
+    background: #c0392b;
+    color: #fff;
+}
+
+.btn-upload {
+    background: linear-gradient(135deg, #8b4513, #6b3410);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 28px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    color: #fff;
+}
+
+.btn-upload:hover {
+    background: linear-gradient(135deg, #a0522d, #8b4513);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.35);
+    color: #fff;
+}
+
+/* Upload form */
+.form-card {
+    background: #fffdf9;
+    border: 1px solid #d4c5b0;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 2px 3px 15px rgba(44, 24, 16, 0.1);
+}
+
+.form-card .form-label {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    color: #3c2415;
+    font-size: 0.95rem;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    border: 1px solid #d4c5b0;
+    border-radius: 8px;
+    background: #fffdf9;
+    font-family: 'Lora', Georgia, serif;
+    padding: 10px 16px;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+    border-color: #8b4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.15);
+}
+
+.form-card .btn-submit {
+    background: linear-gradient(135deg, #8b4513, #6b3410);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 36px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    color: #fff;
+}
+
+.form-card .btn-submit:hover {
+    background: linear-gradient(135deg, #a0522d, #8b4513);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.35);
+}
+
+.form-card .btn-batal {
+    background: transparent;
+    border: 2px solid #8b7355;
+    color: #8b7355;
+    border-radius: 25px;
+    padding: 12px 36px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.form-card .btn-batal:hover {
+    background: #8b7355;
+    color: #fff;
+}
+
+/* Alert styling */
+.alert-lib {
+    background: #fff8f0;
+    border: 1px solid #d4c5b0;
+    border-radius: 12px;
+    color: #5c4033;
+    font-family: 'Lora', Georgia, serif;
+    padding: 20px;
+}
+
+.alert-lib a {
+    color: #8b4513;
+    font-weight: 600;
+}
+
+/* Read page */
+.read-header {
+    background: #fffdf9;
+    border: 1px solid #d4c5b0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(44, 24, 16, 0.1);
+}
+
+.read-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: #2c1810;
+    font-size: 1.8rem;
+}
+
+.read-header .penulis {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    color: #8b7355;
+    font-size: 1rem;
+}
+
+.pdf-viewer {
+    background: #fffdf9;
+    border: 1px solid #d4c5b0;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 2px 3px 15px rgba(44, 24, 16, 0.15);
+}
+
+.pdf-viewer iframe {
+    border-radius: 8px;
+    background: #fff;
+    width: 100%;
+    height: 750px;
+    border: none;
+}
+
+/* Page shelf decoration */
+.shelf-divider {
+    height: 6px;
+    background: linear-gradient(90deg, transparent, #d4c5b0, #8b7355, #d4c5b0, transparent);
+    border-radius: 3px;
+    margin: 30px 0;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8b7355;
+}
+
+.empty-state .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.empty-state h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #5c4033;
+}
+
+/* Footer */
+.footer-lib {
+    background: #2c1810;
+    color: #d4c5b0;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 3px solid #d4a574;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.85rem;
+}
